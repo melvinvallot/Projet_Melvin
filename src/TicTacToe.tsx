@@ -83,8 +83,12 @@ export const TicTacToe = () => {
   };
 
   const replayPreviousMove = () => {
-    setSquares(history[history.length - 1].squares);
-    setNextPlayerSymbol(history[history.length - 1].playerSymbol);
+    const previousMove = history.at(-1);
+
+    if (!previousMove) return;
+
+    setSquares(previousMove.squares);
+    setNextPlayerSymbol(previousMove.playerSymbol);
     setHistory((history) => history.slice(0, -1));
   };
 
@@ -101,18 +105,24 @@ export const TicTacToe = () => {
       <h3>
         Score: X:{score.X} | O:{score.O}
       </h3>
-      <Square value={squares[0]} onClick={() => squareClick(0)} />
-      <Square value={squares[1]} onClick={() => squareClick(1)} />
-      <Square value={squares[2]} onClick={() => squareClick(2)} />
-      <br />
-      <Square value={squares[3]} onClick={() => squareClick(3)} />
-      <Square value={squares[4]} onClick={() => squareClick(4)} />
-      <Square value={squares[5]} onClick={() => squareClick(5)} />
-      <br />
-      <Square value={squares[6]} onClick={() => squareClick(6)} />
-      <Square value={squares[7]} onClick={() => squareClick(7)} />
-      <Square value={squares[8]} onClick={() => squareClick(8)} />
-      <br />
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 64px)",
+          gap: 8,
+          marginBottom: 16,
+        }}
+      >
+        <Square value={squares[0]} onClick={() => squareClick(0)} />
+        <Square value={squares[1]} onClick={() => squareClick(1)} />
+        <Square value={squares[2]} onClick={() => squareClick(2)} />
+        <Square value={squares[3]} onClick={() => squareClick(3)} />
+        <Square value={squares[4]} onClick={() => squareClick(4)} />
+        <Square value={squares[5]} onClick={() => squareClick(5)} />
+        <Square value={squares[6]} onClick={() => squareClick(6)} />
+        <Square value={squares[7]} onClick={() => squareClick(7)} />
+        <Square value={squares[8]} onClick={() => squareClick(8)} />
+      </div>
       <button onClick={replayPreviousMove}>Replay Previous Move</button>
       <br />
       <button onClick={playAgain}>Replay Game</button>
