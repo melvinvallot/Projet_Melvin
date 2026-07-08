@@ -153,35 +153,3 @@ export const TicTacToe = () => {
 //ssr
 //swr
 //redux
-
-/*   <ul>
-          <li>
-            <button onClick={() => jumpTo(0)}>retour au debut</button>
-          </li>
-          {history.map((_, move) => (
-            <li key={move}>
-              <button onClick={() => jumpTo(move)}>
-                {move === 0 ? "Retour au debut" : `coup #${move}`}
-              </button>
-            </li>
-          ))}
-        </ul>  
-        
-        
-        
-        
-          const jumpTo = (move: number) => {
-    if (move === 0) {
-      //setHistoryMove(move);
-      //setNextPlayerSymbol(move % 2 === 0 ? "X" : "O")
-      setSquares(emptySquares());
-      setNextPlayerSymbol("X");
-      setHistory([]);
-      return;
-    }
-
-    const target = history[move - 1];
-    setSquares(target.squares);
-    setNextPlayerSymbol(target.playerSymbol);
-    setHistory((h) => h.slice(0, move - 1));
-*/
