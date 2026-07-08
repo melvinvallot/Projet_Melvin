@@ -97,6 +97,7 @@ export const TicTacToe = () => {
   const goBackToPreviousMove = (moveIndex: number) => {
     setSquares(history[moveIndex].squares);
     setNextPlayerSymbol(history[moveIndex].playerSymbol);
+    setHistory((history) => history.slice(0, moveIndex));
   };
 
   return (
