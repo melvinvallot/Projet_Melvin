@@ -94,6 +94,12 @@ export const TicTacToe = () => {
     setHistory([]);
   };
 
+  const goBackToPreviousMove = (moveIndex: number) => {
+    setSquares(history[moveIndex].squares);
+    setNextPlayerSymbol(history[moveIndex].playerSymbol);
+    setHistory((history) => history.slice(0, moveIndex));
+  };
+
   return (
     <>
       <h1>TicTacToe</h1>
@@ -116,6 +122,15 @@ export const TicTacToe = () => {
       <button onClick={replayPreviousMove}>Replay Previous Move</button>
       <br />
       <button onClick={playAgain}>Replay Game</button>
+      <ul>
+        {history.map((_, index) => (
+          <li key={index}>
+            <button onClick={() => goBackToPreviousMove(index)}>
+              coup {index + 1}
+            </button>
+          </li>
+        ))}
+      </ul>
     </>
   );
 };
