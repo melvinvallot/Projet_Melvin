@@ -1,12 +1,28 @@
-import { Routes, Route, Link } from "react-router";
+import { Routes, Route, Link, useLocation } from "react-router";
 import Counter from "./Counter";
 import { Roulette } from "./Roulette";
-import { useState } from "react";
 import { Timer } from "./Timer";
 import { TicTacToe } from "./TicTacToe";
 import { TodoList } from "./TodoList";
+import BoutonApi from "./BoutonApi";
+import { useState, useEffect } from "react";
 
 function App() {
+  const location = useLocation();
+
+  const routeTitleMap: Record<string, string> = {
+    "/Counter": "Compteur",
+    "/roulette": "Roulette",
+    "/tictactoe": "Tic Tac Toe",
+    "/timer": "Timer",
+    "/todolist": "Todo List",
+    "/boutonapi": "Bouton API",
+  };
+
+  useEffect(() => {
+    document.title = routeTitleMap[location.pathname] || "Accueil";
+  }, [location.pathname]);
+
   return (
     <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
       <nav style={{ display: "flex", gap: "15px", marginBottom: "30px" }}>
@@ -16,6 +32,7 @@ function App() {
         <Link to="/tictactoe">Tic Tac Toe</Link>
         <Link to="/timer">Timer</Link>
         <Link to="/todolist">Todo List</Link>
+        <Link to="/boutonapi">Bouton API</Link>
       </nav>
 
       <hr />
@@ -27,6 +44,7 @@ function App() {
           <Route path="/tictactoe" element={<TicTacToe />} />
           <Route path="/timer" element={<Timer />} />
           <Route path="/todolist" element={<TodoList />} />
+          <Route path="/boutonapi" element={<BoutonApi />} />
         </Routes>
       </main>
     </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Square, type SquareValue } from "./Square";
 
 type Squares = [
@@ -56,6 +56,16 @@ export const TicTacToe = () => {
   const [nextPlayerSymbol, setNextPlayerSymbol] = useState<PlayerSymbol>("X");
   const [score, setScore] = useState({ X: 0, O: 0 });
   const [history, setHistory] = useState<HistoryLine[]>([]);
+
+  useEffect(() => {
+    const originalTitle = document.title;
+
+    document.title = `TicTacToe - Score: X:${score.X} | O:${score.O}`;
+
+    return () => {
+      document.title = originalTitle;
+    };
+  }, [score]);
 
   const squareClick = (index: number) => {
     if (squares[index] || winnerTicTacToe(squares)) return;

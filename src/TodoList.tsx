@@ -9,7 +9,7 @@ type Todo = {
 export const TodoList = () => {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [input, setInput] = useState("");
-  const [filter, setFilter] = useState<"all" | "active" | "completed">("all"); // ✅ État du filtre
+  const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
 
   const addTodo = () => {
     if (input.trim()) {
