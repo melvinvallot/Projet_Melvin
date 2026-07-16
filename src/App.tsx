@@ -1,7 +1,3 @@
-// POUR LA PROCHAINE FOIS :
-// REFAIRE LE CODE DU CADENAS TOUT SEUL
-// FAIRE EN SORTE QU'IL N'Y AI PAS DE SOUCIS DE MAJ DES ÉTATS AVEC L'ASYNCHRONISME (VOIR DOC USESTATE SI NÉCESSAI)
-
 import Counter from "./Counter";
 import { Roulette } from "./Roulette";
 import { useEffect, useState } from "react";
