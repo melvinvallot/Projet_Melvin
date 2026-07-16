@@ -21,8 +21,8 @@ export const TodoList = () => {
   const toggleTodo = (id: number) => {
     setTodos(
       todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
     );
   };
 
@@ -41,7 +41,6 @@ export const TodoList = () => {
     <div style={{ maxWidth: "500px", margin: "0 auto", padding: "20px" }}>
       <h1>TodoList</h1>
 
-      {/* Champ d'ajout */}
       <div style={{ marginBottom: "20px" }}>
         <input
           type="text"
@@ -55,7 +54,6 @@ export const TodoList = () => {
         </button>
       </div>
 
-      {/* Boutons de filtre */}
       <div style={{ marginBottom: "20px" }}>
         <button
           onClick={() => setFilter("all")}
@@ -138,7 +136,12 @@ export const TodoList = () => {
 
       {/* Affichage du nombre de todos */}
       <div style={{ marginTop: "20px", fontSize: "14px", color: "#6c757d" }}>
-        {filteredTodos.length} tâche(s) {filter === "active" ? "active(s)" : filter === "completed" ? "complétée(s)" : "au total"}
+        {filteredTodos.length} tâche(s){" "}
+        {filter === "active"
+          ? "active(s)"
+          : filter === "completed"
+            ? "complétée(s)"
+            : "au total"}
       </div>
     </div>
   );
