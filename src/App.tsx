@@ -1,17 +1,17 @@
 import { Routes, Route, Link } from "react-router";
 import Counter from "./Counter";
 import { Roulette } from "./Roulette";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Timer } from "./Timer";
 import { TicTacToe } from "./TicTacToe";
 import { TodoList } from "./TodoList";
 
-export default function App() {
+function App() {
   return (
     <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
-      {/* 1. La barre de navigation fixe (visible sur toutes les pages) */}
       <nav style={{ display: "flex", gap: "15px", marginBottom: "30px" }}>
-        <Link to="/">Accueil (Counter)</Link>
+        <Link to="/">Accueil</Link>
+        <Link to="/Counter">Counter</Link>
         <Link to="/roulette">Roulette</Link>
         <Link to="/tictactoe">Tic Tac Toe</Link>
         <Link to="/timer">Timer</Link>
@@ -22,7 +22,7 @@ export default function App() {
 
       <main style={{ marginTop: "20px" }}>
         <Routes>
-          <Route path="/" element={<Counter />} />
+          <Route path="/Counter" element={<Counter />} />
           <Route path="/roulette" element={<Roulette />} />
           <Route path="/tictactoe" element={<TicTacToe />} />
           <Route path="/timer" element={<Timer />} />

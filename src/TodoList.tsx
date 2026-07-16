@@ -89,7 +89,6 @@ export const TodoList = () => {
         </button>
       </div>
 
-      {/* Liste des todos filtrés */}
       <ul style={{ listStyle: "none", padding: 0 }}>
         {filteredTodos.map((todo) => (
           <li
@@ -134,7 +133,6 @@ export const TodoList = () => {
         ))}
       </ul>
 
-      {/* Affichage du nombre de todos */}
       <div style={{ marginTop: "20px", fontSize: "14px", color: "#6c757d" }}>
         {filteredTodos.length} tâche(s){" "}
         {filter === "active"
