@@ -16,12 +16,12 @@ type Squares = [
 const LINES = [
   [0, 1, 2],
   [3, 4, 5],
-  [6, 7, 8],
+  [6, 7, 8], // Lignes
   [0, 3, 6],
   [1, 4, 7],
-  [2, 5, 8],
+  [2, 5, 8], // Colonnes
   [0, 4, 8],
-  [2, 4, 6],
+  [2, 4, 6], // Diagonales
 ];
 
 export type PlayerSymbol = "X" | "O";
@@ -59,9 +59,7 @@ export const TicTacToe = () => {
 
   useEffect(() => {
     const originalTitle = document.title;
-
     document.title = `TicTacToe - Score: X:${score.X} | O:${score.O}`;
-
     return () => {
       document.title = originalTitle;
     };
@@ -70,8 +68,8 @@ export const TicTacToe = () => {
   const squareClick = (index: number) => {
     if (squares[index] || winnerTicTacToe(squares)) return;
 
-    setHistory((history) => [
-      ...history,
+    setHistory((prevHistory) => [
+      ...prevHistory,
       { squares: [...squares], playerSymbol: nextPlayerSymbol },
     ]);
 
@@ -94,12 +92,11 @@ export const TicTacToe = () => {
 
   const replayPreviousMove = () => {
     const previousMove = history.at(-1);
-
     if (!previousMove) return;
 
     setSquares(previousMove.squares);
     setNextPlayerSymbol(previousMove.playerSymbol);
-    setHistory((history) => history.slice(0, -1));
+    setHistory((prevHistory) => prevHistory.slice(0, -1));
   };
 
   const playAgain = () => {
@@ -111,47 +108,128 @@ export const TicTacToe = () => {
   const goBackToPreviousMove = (moveIndex: number) => {
     setSquares(history[moveIndex].squares);
     setNextPlayerSymbol(history[moveIndex].playerSymbol);
-    setHistory((history) => history.slice(0, -1));
+    // On coupe l'histoire pile au moment choisi
+    setHistory((prevHistory) => prevHistory.slice(0, moveIndex));
+  };
+
+  const buttonStyle = {
+    padding: "8px 16px",
+    fontSize: "14px",
+    fontWeight: "600",
+    borderRadius: "6px",
+    border: "1px solid #ccc",
+    backgroundColor: "#fff",
+    cursor: "pointer",
   };
 
   return (
-    <>
-      <h1>TicTacToe</h1>
-      <h2>Actually player: {nextPlayerSymbol}</h2>
-      <h3>
-        Score: X:{score.X} | O:{score.O}
-      </h3>
+    <div
+      style={{
+        fontFamily: "system-ui, sans-serif",
+        maxWidth: "320px",
+        margin: "40px auto",
+        padding: "20px",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+        borderRadius: "12px",
+        backgroundColor: "#fafafa",
+      }}
+    >
+      <h1
+        style={{ margin: "0 0 10px 0", textAlign: "center", fontSize: "28px" }}
+      >
+        TicTacToe
+      </h1>
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginBottom: "20px",
+          fontSize: "14px",
+          color: "#555",
+        }}
+      >
+        <span>
+          <strong>Current player:</strong> {nextPlayerSymbol}
+        </span>
+        <span>
+          <strong>Score:</strong> X: {score.X} | O: {score.O}
+        </span>
+      </div>
+
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(3, 64px)",
-          gap: 8,
-          marginBottom: 16,
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gap: 20,
+          marginBottom: 20,
         }}
       >
-        <Square value={squares[0]} onClick={() => squareClick(0)} />
-        <Square value={squares[1]} onClick={() => squareClick(1)} />
-        <Square value={squares[2]} onClick={() => squareClick(2)} />
-        <Square value={squares[3]} onClick={() => squareClick(3)} />
-        <Square value={squares[4]} onClick={() => squareClick(4)} />
-        <Square value={squares[5]} onClick={() => squareClick(5)} />
-        <Square value={squares[6]} onClick={() => squareClick(6)} />
-        <Square value={squares[7]} onClick={() => squareClick(7)} />
-        <Square value={squares[8]} onClick={() => squareClick(8)} />
-      </div>
-      <button onClick={replayPreviousMove}>Replay Previous Move</button>
-      <br />
-      <button onClick={playAgain}>Replay Game</button>
-      <ul>
-        {history.map((_, index) => (
-          <li key={index}>
-            <button onClick={() => goBackToPreviousMove(index)}>
-              coup {index + 1}
-            </button>
-          </li>
+        {squares.map((value, index) => (
+          <Square
+            key={index}
+            value={value}
+            onClick={() => squareClick(index)}
+          />
         ))}
-      </ul>
-    </>
+      </div>
+
+      <div style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
+        <button
+          onClick={replayPreviousMove}
+          style={{ ...buttonStyle, flex: 1 }}
+          disabled={history.length === 0}
+        >
+          Undo Move
+        </button>
+        <button
+          onClick={playAgain}
+          style={{
+            ...buttonStyle,
+            flex: 1,
+            backgroundColor: "#0070f3",
+            color: "#fff",
+            border: "none",
+          }}
+        >
+          Reset Game
+        </button>
+      </div>
+
+      {history.length > 0 && (
+        <div>
+          <h4 style={{ margin: "0 0 10px 0" }}>History:</h4>
+          <ul
+            style={{
+              listStyle: "none",
+              padding: 0,
+              margin: 0,
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "6px",
+            }}
+          >
+            {history.map((_, index) => (
+              <li key={index}>
+                <button
+                  onClick={() => goBackToPreviousMove(index)}
+                  style={{
+                    padding: "4px 8px",
+                    fontSize: "12px",
+                    borderRadius: "4px",
+                    border: "1px solid #ddd",
+                    backgroundColor: "#eee",
+                    cursor: "pointer",
+                  }}
+                >
+                  Move {index + 1}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 };
 
