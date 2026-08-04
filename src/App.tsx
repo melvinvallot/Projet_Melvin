@@ -1,14 +1,26 @@
 import { Routes, Route, Link, useLocation } from "react-router";
+import { useState, useEffect } from "react";
 import Counter from "./Counter";
 import { Roulette } from "./Roulette";
 import { Timer } from "./Timer";
 import { TicTacToe } from "./TicTacToe";
 import { TodoList } from "./TodoList";
 import BoutonApi from "./BoutonApi";
-import { useState, useEffect } from "react";
+import { ThemeProvider, useTheme } from "./ThemeContext";
+
+/*interface ThemeContextType {
+  theme: "light" | "dark";
+  toggleTheme: () => void;
+}
+
+export const ThemeContext = createContext<ThemeContextType>({
+  theme: "light",
+  toggleTheme: () => {},
+});*/
 
 function App() {
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   const routeTitleMap: Record<string, string> = {
     "/Counter": "Compteur",
@@ -25,14 +37,17 @@ function App() {
 
   return (
     <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
+      <button onClick={toggleTheme} style={{ marginBottom: "15px" }}>
+        Changer le thème (Actif : {theme})
+      </button>
       <nav style={{ display: "flex", gap: "15px", marginBottom: "30px" }}>
         <Link to="/">Accueil</Link>
         <Link to="/Counter">Counter</Link>
         <Link to="/roulette">Roulette</Link>
-        <Link to="/tictactoe">Tic Tac Toe</Link>
-        <Link to="/timer">Timer</Link>
-        <Link to="/todolist">Todo List</Link>
-        <Link to="/boutonapi">Bouton API</Link>
+        <Link to="/TicTacToe">Tic Tac Toe</Link>
+        <Link to="/Timer">Timer</Link>
+        <Link to="/TodoList">Todo List</Link>
+        <Link to="/BoutonApi">Bouton API</Link>
       </nav>
 
       <hr />
@@ -41,17 +56,23 @@ function App() {
         <Routes>
           <Route path="/Counter" element={<Counter />} />
           <Route path="/roulette" element={<Roulette />} />
-          <Route path="/tictactoe" element={<TicTacToe />} />
-          <Route path="/timer" element={<Timer />} />
-          <Route path="/todolist" element={<TodoList />} />
-          <Route path="/boutonapi" element={<BoutonApi />} />
+          <Route path="/TicTacToe" element={<TicTacToe />} />
+          <Route path="/Timer" element={<Timer />} />
+          <Route path="/TodoList" element={<TodoList />} />
+          <Route path="/BoutonApi" element={<BoutonApi />} />
         </Routes>
       </main>
     </div>
   );
 }
 
-export default App;
+export default function MainApp() {
+  return (
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  );
+}
 
 /*
 

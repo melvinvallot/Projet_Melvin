@@ -266,3 +266,8 @@ Redux fonctionne comme un bureau central:
 ## 23. A retenir
 
 Redux est une solution solide pour gerer un state global complexe de facon previsible. Avec Redux Toolkit, il devient beaucoup plus simple a utiliser dans les applications React modernes.
+
+RTK (redux toolkit)
+
+npm install @reduxjs/toolkit react-redux
+yarn add react-redux

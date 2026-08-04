@@ -184,3 +184,5 @@ Si ton besoin inclut beaucoup de logique serveur, mutation complexe, synchronisa
 ## 20. A retenir
 
 SWR est une solution legere et efficace pour recuperer des donnees dans React avec cache, revalidation et une interface rapide a mettre en place.
+
+yarn add swr
