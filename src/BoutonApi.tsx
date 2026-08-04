@@ -201,3 +201,7 @@ composant et hooks
 
 
 */
+
+/* 
+react.memo
+*/

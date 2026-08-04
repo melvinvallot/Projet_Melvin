@@ -1,12 +1,13 @@
 import { Routes, Route, Link, useLocation } from "react-router";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import Counter from "./Counter";
 import { Roulette } from "./Roulette";
 import { Timer } from "./Timer";
 import { TicTacToe } from "./TicTacToe";
 import { TodoList } from "./TodoList";
 import BoutonApi from "./BoutonApi";
-import { ThemeProvider, useTheme } from "./ThemeContext";
+import { ThemeProvider } from "./ThemeContext";
+import { useTheme } from "./UseTheme";
 
 /*interface ThemeContextType {
   theme: "light" | "dark";
@@ -55,7 +56,20 @@ function App() {
       <main style={{ marginTop: "20px" }}>
         <Routes>
           <Route path="/Counter" element={<Counter />} />
-          <Route path="/roulette" element={<Roulette />} />
+          <Route
+            path="/roulette"
+            element={
+              <Roulette
+                currentValue={0}
+                incrementValue={function (): void {
+                  throw new Error("Function not implemented.");
+                }}
+                decrementValue={function (): void {
+                  throw new Error("Function not implemented.");
+                }}
+              />
+            }
+          />
           <Route path="/TicTacToe" element={<TicTacToe />} />
           <Route path="/Timer" element={<Timer />} />
           <Route path="/TodoList" element={<TodoList />} />
@@ -73,6 +87,13 @@ export default function MainApp() {
     </ThemeProvider>
   );
 }
+
+/*
+route: definit l'association entre une URL et un composant
+routes: composant conteneur qui analyse l'URL et rend le composant correspondant à la route
+link: il permet de naviger entre les pages sans recharger le navigateur (single page application)
+useLocation: hook qui retourne l'objet location actuel (representant l'URL actuelle)
+*/
 
 /*
 

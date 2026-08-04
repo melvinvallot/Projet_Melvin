@@ -1,25 +1,5 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  useMemo,
-  type PropsWithChildren,
-} from "react";
-
-type Theme = "light" | "dark";
-
-interface ThemeContextType {
-  theme: Theme;
-  toggleTheme: () => void;
-}
-
-export const ThemeContext = createContext<ThemeContextType | undefined>(
-  undefined,
-);
-
-/*export const ThemeProvider: React.FunctionComponent<{
-  children: ReactNode;
-}> = ({ children }) => {*/
+import { useState, useMemo, type PropsWithChildren } from "react";
+import { ThemeContext, type Theme } from "./themeContext";
 
 export const ThemeProvider = ({ children }: PropsWithChildren) => {
   const [theme, setTheme] = useState<Theme>("light");
