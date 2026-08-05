@@ -1,5 +1,16 @@
-import { useState, useMemo, type PropsWithChildren } from "react";
-import { ThemeContext, type Theme } from "./themeContext";
+import { useMemo, useState, type PropsWithChildren } from "react";
+import { createContext } from "react";
+
+export type Theme = "light" | "dark";
+
+export interface ThemeContextType {
+  theme: Theme;
+  toggleTheme: () => void;
+}
+
+export const ThemeContext = createContext<ThemeContextType | undefined>(
+  undefined,
+);
 
 export const ThemeProvider = ({ children }: PropsWithChildren) => {
   const [theme, setTheme] = useState<Theme>("light");
@@ -9,6 +20,7 @@ export const ThemeProvider = ({ children }: PropsWithChildren) => {
   };
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme]);
+
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );

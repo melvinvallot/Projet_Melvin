@@ -9,16 +9,6 @@ import BoutonApi from "./BoutonApi";
 import { ThemeProvider } from "./ThemeContext";
 import { useTheme } from "./UseTheme";
 
-/*interface ThemeContextType {
-  theme: "light" | "dark";
-  toggleTheme: () => void;
-}
-
-export const ThemeContext = createContext<ThemeContextType>({
-  theme: "light",
-  toggleTheme: () => {},
-});*/
-
 function App() {
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
@@ -61,12 +51,8 @@ function App() {
             element={
               <Roulette
                 currentValue={0}
-                incrementValue={function (): void {
-                  throw new Error("Function not implemented.");
-                }}
-                decrementValue={function (): void {
-                  throw new Error("Function not implemented.");
-                }}
+                incrementValue={() => {}}
+                decrementValue={() => {}}
               />
             }
           />
@@ -89,61 +75,58 @@ export default function MainApp() {
 }
 
 /*
-route: definit l'association entre une URL et un composant
-routes: composant conteneur qui analyse l'URL et rend le composant correspondant à la route
-link: il permet de naviger entre les pages sans recharger le navigateur (single page application)
-useLocation: hook qui retourne l'objet location actuel (representant l'URL actuelle)
+useEffect: Appel d'une API 
+--modification manuelle du DOM
+--abonnement a un evenement (windows.AddEventListener)
+--gestion de compteur ou minuteur (setInterval, setTimeout)
+--le return sert de fonction cleanup
+
+
+
+
+useEffectEvent: isoler de la logique non reactive (ex: fonction de callback pour un event listener)
+tout en conservant l'acces aux dernier props et state
+
+exemple:
+import { useEffect, useEffectEvent } from 'react';
+
+function CartAnalytics({ cartId, items }) {
+  // 1. Déclaration de l'événement d'effet
+  // Il lit 'items.length' à jour au moment de son exécution
+  const onVisit = useEffectEvent((id) => {
+    logVisit(id, items.length);
+  });
+
+  // 2. L'effet ne dépend STRICTEMENT que de cartId
+  useEffect(() => {
+    onVisit(cartId);
+  }, [cartId]);
+
+
+
+
+
+  useId: générer un identifiant unique et stable pour chaque instance d'un composant, utile pour les éléments de formulaire et l'accessibilité.
+  --garantit une coherence coter serveur (SSR) et client (hydration)
+  --evite les erreurs de decalage d'HTML lors du rendu initial (hydration mismatch)
+ exemple:
+
+import { useId } from 'react';
+
+function CustomInput({ label }) {
+  // Génère un ID unique et stable
+  const id = useId();
+
+  return (
+    <div>
+      <label htmlFor={id}>{label}</label>
+      <input id={id} type="text" />
+    </div>
+  );
+}
+
+
+
+
+
 */
-
-/*
-
-const INCREMENT_DIRECTIONS_MAP = {
-  INCREASING: 1,
-  DECREASING: -1,
-} as const;
-
-type INCREMENT_STEP =
-  (typeof INCREMENT_DIRECTIONS_MAP)[keyof typeof INCREMENT_DIRECTIONS_MAP];
-
-function App() {
-  const [show, setShow] = useState(true);
-  const [values, setValues] = useState([0, 1, 2, 3]);
-  const getUpdateFunctionForIndex =
-    (index: number, step: INCREMENT_STEP) => () => {
-      setValues((prevValues) => {
-        return prevValues.map(
-          (value, i) =>
-            i === index ? (((value + step) % 10) + 10) % 10 : value,
-          //i === index
-          // ? next = value + step, next > 9 ? 0 : next < 0 ? 9 : next
-          //: value
-          //ou alors
-          //const next = value + step
-          //return next > 9 ? 0 : next < 0 ? 9 : next
-        );
-      });
-    };
-
-<div>
-      <h1>Timer</h1>
-      <Timer />
-      <h2>Cadenas</h2>
-      {values.map((value, index) => (
-        <Roulette
-          key={index}
-          currentValue={value}
-          incrementValue={getUpdateFunctionForIndex(
-            index,
-            INCREMENT_DIRECTIONS_MAP.INCREASING,
-          )}
-          decrementValue={getUpdateFunctionForIndex(
-            index,
-            INCREMENT_DIRECTIONS_MAP.DECREASING,
-          )}
-        />
-      ))}
-      <span>{values}</span>
-      <button onClick={() => setShow(!show)}>Toggle</button>
-      {show && <Counter />}
-      <TicTacToe />
-    </div>*/
