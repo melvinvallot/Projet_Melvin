@@ -2,6 +2,7 @@
 import useSWR from "swr";
 import { useRef, useState } from "react";
 import { useTheme } from "./UseTheme";
+import { useButtonReducer } from "./BoutonReducer";
 
 interface Photo {
   id: number;
@@ -16,32 +17,33 @@ const PHOTOS_URL = "https://jsonplaceholder.typicode.com/photos?_limit=10";
 
 export default function BoutonApi() {
   const { theme } = useTheme();
-  const clickCountRef = useRef<number>(0);
+  //const clickCountRef = useRef<number>(0);
   const buttonref = useRef<HTMLButtonElement | null>(null);
-  const [count, setCount] = useState(0);
+  //const [count, setCount] = useState(0);
+  //const [isClicked, setIsClicked] = useState(false);
+  const { state, handleClick, handleResetCount } = useButtonReducer();
   const {
     data: photos = [],
     isLoading,
     mutate,
   } = useSWR<Photo[]>(PHOTOS_URL, fetcher);
 
-  const countAction = () => {
+  /*const countAction = () => {
     clickCountRef.current += 1;
     console.log(`Bouton cliqué ${clickCountRef.current} fois`);
-  };
+  };*/
 
   const addPhoto = async () => {
-    if (buttonref.current) {
-      buttonref.current.style.background = "red";
-    }
-    setTimeout(() => {
-      if (buttonref.current) {
-        buttonref.current.style.background = "";
-      }
-    }, 500);
+    handleClick();
+    //dispatch({ type: "CLICK_START" });
+    //setIsClicked(true);
+    /*setTimeout(() => {
+      //setIsClicked(false);
+      dispatch({ type: "RESET_CLICK_EFFECT" });
+    }, 500);*/
 
-    countAction();
-    setCount((prevCount) => prevCount + 1);
+    //countAction();
+    //setCount((prevCount) => prevCount + 1);
 
     try {
       const reponse = await fetch(
@@ -69,7 +71,8 @@ export default function BoutonApi() {
 
   const clearPhoto = () => {
     mutate([], false);
-    setCount(0);
+    //setCount(0);
+    handleResetCount();
   };
 
   const reloadPhotos = () => {
@@ -85,10 +88,15 @@ export default function BoutonApi() {
 
   return (
     <div style={containerStyle}>
-      <p>Nombre de clics : {count}</p>
+      <p>Nombre de clics : {state.count}</p>
       <button onClick={reloadPhotos}>API 10 photos</button>
       <button onClick={clearPhoto}>Clear all</button>
-      <button ref={buttonref} onClick={addPhoto}>
+      <button
+        ref={buttonref}
+        onClick={addPhoto}
+        disabled={state.isClicked}
+        style={{ background: state.isClicked ? "red" : "" }}
+      >
         Add Photo
       </button>
 
