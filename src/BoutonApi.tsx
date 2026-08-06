@@ -1,75 +1,106 @@
-import { useState, useEffect, useCallback } from "react";
+//import { useState, useEffect, useCallback } from "react";
+import useSWR from "swr";
+import { useRef, useState } from "react";
+import { useTheme } from "./UseTheme";
+import { useButtonReducer } from "./BoutonReducer";
 
 interface Photo {
   id: number;
   url: string;
   title: string;
+  thumbnailUrl?: string;
+  albumId?: number;
 }
 
-export default function BoutonApi() {
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+const fetcher = (url: string) => fetch(url).then((res) => res.json());
+const PHOTOS_URL = "https://jsonplaceholder.typicode.com/photos?_limit=10";
 
-  /*const loadPhotos = () => {
-    setLoading(true);
-    fetch("https://jsonplaceholder.typicode.com/photos?_limit=10")
-      .then((response) => response.json())
-      .then((data: Photo[]) => setPhotos(data))
-      .finally(() => setLoading(false));
+export default function BoutonApi() {
+  const { theme } = useTheme();
+  //const clickCountRef = useRef<number>(0);
+  const buttonref = useRef<HTMLButtonElement | null>(null);
+  //const [count, setCount] = useState(0);
+  //const [isClicked, setIsClicked] = useState(false);
+  const { state, handleClick, handleResetCount } = useButtonReducer();
+  const {
+    data: photos = [],
+    isLoading,
+    mutate,
+  } = useSWR<Photo[]>(PHOTOS_URL, fetcher);
+
+  /*const countAction = () => {
+    clickCountRef.current += 1;
+    console.log(`Bouton cliqué ${clickCountRef.current} fois`);
   };*/
 
-  const loadPhotos = useCallback(async () => {
-    setLoading(true);
+  const addPhoto = async () => {
+    handleClick();
+    //dispatch({ type: "CLICK_START" });
+    //setIsClicked(true);
+    /*setTimeout(() => {
+      //setIsClicked(false);
+      dispatch({ type: "RESET_CLICK_EFFECT" });
+    }, 500);*/
+
+    //countAction();
+    //setCount((prevCount) => prevCount + 1);
+
     try {
-      const response = await fetch(
-        "https://jsonplaceholder.typicode.com/photos?_limit=10",
+      const reponse = await fetch(
+        "https://jsonplaceholder.typicode.com/photos",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            title: "Ma nouvelle photo",
+            url: "https://via.placeholder.com/600/92c952",
+            thumbnailUrl: "https://via.placeholder.com/150/92c952",
+            albumId: 1,
+          }),
+          headers: {
+            "Content-type": "application/json; charset=UTF-8",
+          },
+        },
       );
-      const data = (await response.json()) as Photo[];
-      setPhotos(data);
+
+      const newPhoto = (await reponse.json()) as Photo;
+      mutate((currentPhotos = []) => [newPhoto, ...currentPhotos], false);
     } catch (error) {
-      console.error("Erreur de chargement :", error);
-    } finally {
-      setLoading(false);
+      console.error("Erreur lors de l'ajout de la photo :", error);
     }
-  }, []);
-
-  useEffect(() => {
-    queueMicrotask(() => {
-      loadPhotos();
-    });
-  }, [loadPhotos]);
-
-  const addPhoto = () => {
-    fetch("https://jsonplaceholder.typicode.com/photos", {
-      method: "POST",
-      body: JSON.stringify({
-        title: "Ma nouvelle photo",
-        url: "https://via.placeholder.com/600/92c952",
-        thumbnailUrl: "https://via.placeholder.com/150/92c952",
-        albumId: 1,
-      }),
-      headers: {
-        "Content-type": "application/json; charset=UTF-8",
-      },
-    })
-      .then((response) => response.json())
-      .then((newPhoto: Photo) => {
-        const photoWithId = { ...newPhoto, id: photos.length + 1 };
-        setPhotos([photoWithId, ...photos]);
-      });
   };
 
-  const clearPhotos = () => {
-    setPhotos([]);
+  const clearPhoto = () => {
+    mutate([], false);
+    //setCount(0);
+    handleResetCount();
+  };
+
+  const reloadPhotos = () => {
+    mutate();
+  };
+
+  const containerStyle = {
+    backgroundColor: theme === "dark" ? "#1a1a1a" : "#ffffff",
+    color: theme === "dark" ? "#ffffff" : "#000000",
+    padding: "20px",
+    borderRadius: "8px",
   };
 
   return (
-    <div>
-      <button onClick={loadPhotos}>API 10 photos</button>
-      <button onClick={clearPhotos}>Clear all</button>
-      <button onClick={addPhoto}>Add Photo</button>
+    <div style={containerStyle}>
+      <p>Nombre de clics : {state.count}</p>
+      <button onClick={reloadPhotos}>API 10 photos</button>
+      <button onClick={clearPhoto}>Clear all</button>
+      <button
+        ref={buttonref}
+        onClick={addPhoto}
+        disabled={state.isClicked}
+        style={{ background: state.isClicked ? "red" : "" }}
+      >
+        Add Photo
+      </button>
 
-      {loading ? (
+      {isLoading ? (
         <p>Loading...</p>
       ) : (
         <>
@@ -97,30 +128,3 @@ export default function BoutonApi() {
     </div>
   );
 }
-
-/*import { useState } from "react";
-
-export default function BoutonApi() {
-  const [photos, setPhotos] = useState([]);
-
-  const chargerPhotos = () => {
-    fetch("https://jsonplaceholder.typicode.com/photos?_limit=10")
-      .then((response) => response.json())
-      .then((data) => setPhotos(data));
-  };
-
-  return (
-    <div>
-      <button onClick={chargerPhotos}>API</button>
-
-      <div>
-        {photos.map((photo) => (
-          <div key={photo.id}>
-            <img src={photo.thumbnailUrl} alt={photo.title} />
-            <p>{photo.title}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}*/
