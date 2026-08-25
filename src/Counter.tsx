@@ -1,24 +1,18 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { CounterButton } from "./CounterButton";
+import { updateCount, resetCount } from "./store/counterSlice";
 
 const UPDATE_VALUES = [1, 3, 5, -1, -3, -5];
-const MAX_VALUE = 99;
-const COUNT_DEFAULT_VALUE = 0;
 
 function Counter() {
-  const [count, setCount] = useState(COUNT_DEFAULT_VALUE);
+  const count = useSelector((state: any) => state.counter.value);
+  const dispatch = useDispatch();
 
   const getUpdateFunction = (valeur: number) => () => {
-    if (count + valeur < 0) {
-      setCount(MAX_VALUE);
-      return;
-    }
-    if (count + valeur > MAX_VALUE) {
-      setCount(COUNT_DEFAULT_VALUE);
-      return;
-    }
-    setCount((prevCount) => prevCount + valeur);
+    dispatch(updateCount(valeur));
   };
+
   useEffect(() => {
     console.log("useEffect");
     console.log(count);
@@ -41,7 +35,7 @@ function Counter() {
         />
       ))}
 
-      <button onClick={() => setCount(COUNT_DEFAULT_VALUE)}>reset</button>
+      <button onClick={() => dispatch(resetCount())}>reset</button>
 
       <div>
         {UPDATE_VALUES.filter((value) => value > 0).map((value) => (

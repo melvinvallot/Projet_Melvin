@@ -1,37 +1,30 @@
 import { useState } from "react";
-
-type Todo = {
-  id: number;
-  text: string;
-  completed: boolean;
-};
+import { useSelector, useDispatch } from "react-redux";
+import {
+  addTodo,
+  toggleTodo,
+  deleteTodo,
+  filterTodos,
+  type FilterStatus,
+} from "./store/todolistSlice";
 
 export const TodoList = () => {
-  const [todos, setTodos] = useState<Todo[]>([]);
   const [input, setInput] = useState("");
-  const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
 
-  const addTodo = () => {
+  // Récupération des données du store
+  // (remplace state: any par RootState si ton store est typé)
+  const todos = useSelector((state: any) => state.todoList.items);
+  const filter = useSelector((state: any) => state.todoList.filter);
+  const dispatch = useDispatch();
+
+  const handleAddTodo = () => {
     if (input.trim()) {
-      setTodos([...todos, { id: Date.now(), text: input, completed: false }]);
+      dispatch(addTodo(input));
       setInput("");
     }
   };
 
-  const toggleTodo = (id: number) => {
-    setTodos(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
-      ),
-    );
-  };
-
-  const deleteTodo = (id: number) => {
-    setTodos(todos.filter((todo) => todo.id !== id));
-  };
-
-  const filteredTodos = todos.filter((todo) => {
-    if (filter === "all") return true;
+  const filteredTodos = todos.filter((todo: any) => {
     if (filter === "active") return !todo.completed;
     if (filter === "completed") return todo.completed;
     return true;
@@ -41,6 +34,7 @@ export const TodoList = () => {
     <div style={{ maxWidth: "500px", margin: "0 auto", padding: "20px" }}>
       <h1>TodoList</h1>
 
+      {/* Formulaire d'ajout */}
       <div style={{ marginBottom: "20px" }}>
         <input
           type="text"
@@ -49,48 +43,37 @@ export const TodoList = () => {
           placeholder="Nouvelle tâche"
           style={{ padding: "8px", marginRight: "8px" }}
         />
-        <button onClick={addTodo} style={{ padding: "8px 16px" }}>
+        <button onClick={handleAddTodo} style={{ padding: "8px 16px" }}>
           Ajouter
         </button>
       </div>
 
+      {/* Boutons de filtre */}
       <div style={{ marginBottom: "20px" }}>
-        <button
-          onClick={() => setFilter("all")}
-          style={{
-            marginRight: "8px",
-            padding: "8px 16px",
-            backgroundColor: filter === "all" ? "#007bff" : "#f8f9fa",
-            color: filter === "all" ? "white" : "black",
-          }}
-        >
-          Tous
-        </button>
-        <button
-          onClick={() => setFilter("active")}
-          style={{
-            marginRight: "8px",
-            padding: "8px 16px",
-            backgroundColor: filter === "active" ? "#007bff" : "#f8f9fa",
-            color: filter === "active" ? "white" : "black",
-          }}
-        >
-          Actifs
-        </button>
-        <button
-          onClick={() => setFilter("completed")}
-          style={{
-            padding: "8px 16px",
-            backgroundColor: filter === "completed" ? "#007bff" : "#f8f9fa",
-            color: filter === "completed" ? "white" : "black",
-          }}
-        >
-          Complétés
-        </button>
+        {(["all", "active", "completed"] as FilterStatus[]).map((status) => (
+          <button
+            key={status}
+            onClick={() => dispatch(filterTodos(status))}
+            style={{
+              marginRight: "8px",
+              padding: "8px 16px",
+              backgroundColor: filter === status ? "#007bff" : "#f8f9fa",
+              color: filter === status ? "white" : "black",
+              textTransform: "capitalize",
+            }}
+          >
+            {status === "all"
+              ? "Tous"
+              : status === "active"
+                ? "Actifs"
+                : "Complétés"}
+          </button>
+        ))}
       </div>
 
+      {/* Liste des tâches */}
       <ul style={{ listStyle: "none", padding: 0 }}>
-        {filteredTodos.map((todo) => (
+        {filteredTodos.map((todo: any) => (
           <li
             key={todo.id}
             style={{
@@ -105,7 +88,7 @@ export const TodoList = () => {
             <input
               type="checkbox"
               checked={todo.completed}
-              onChange={() => toggleTodo(todo.id)}
+              onChange={() => dispatch(toggleTodo(todo.id))}
               style={{ marginRight: "12px" }}
             />
             <span
@@ -117,7 +100,7 @@ export const TodoList = () => {
               {todo.text}
             </span>
             <button
-              onClick={() => deleteTodo(todo.id)}
+              onClick={() => dispatch(deleteTodo(todo.id))}
               style={{
                 padding: "6px 12px",
                 backgroundColor: "#dc3545",
